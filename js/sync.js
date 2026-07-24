@@ -5,9 +5,9 @@
 
 import { getFavorites, getFavoritesUpdatedAt, applyFavoritesFromSync, onFavoritesChanged } from "./data.js";
 
-const APP_NAME = "j-pop-history";
+const APP_NAME = "thai-pop-history";
 const SYNC_URL = "https://favorites-sync.kimuhixy.workers.dev/sync";
-const CODE_KEY = "j-pop-history:sync-code";
+const CODE_KEY = "thai-pop-history:sync-code";
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 0/O, 1/I等の紛らわしい文字は除外
 
 export function getSyncCode() {

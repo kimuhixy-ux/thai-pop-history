@@ -24,6 +24,7 @@ export async function renderArtistDetail(view, slug) {
     <p><a href="#/artists">← アーティスト一覧に戻る</a></p>
     <div class="detail-header">
       <h1>${escapeHtml(artist.name)}</h1>
+      ${artist.name_en && artist.name_en !== artist.name ? `<p class="page-lead">${escapeHtml(artist.name_en)}</p>` : ""}
       <div class="detail-meta">
         <span class="chip">${typeLabel}</span>
         <span class="chip">${period}</span>
@@ -34,7 +35,7 @@ export async function renderArtistDetail(view, slug) {
         <button class="btn fav ${isFavorite(artist.mbid) ? "is-active" : ""}" id="favBtn">
           ${isFavorite(artist.mbid) ? "★ お気に入り解除" : "☆ お気に入りに追加"}
         </button>
-        <a class="btn" href="${wikipediaJaUrl(artist.name)}" target="_blank" rel="noopener">Wikipedia(日本語版)</a>
+        <a class="btn" href="${wikipediaJaUrl(artist.name)}" target="_blank" rel="noopener">Wikipedia(タイ語版)</a>
         <a class="btn" href="${spotifySearchUrl(artist.name)}">Spotifyで検索</a>
         <a class="btn" href="${appleMusicSearchUrl(artist.name)}" target="_blank" rel="noopener">Apple Musicで検索</a>
       </div>
@@ -56,7 +57,7 @@ export async function renderArtistDetail(view, slug) {
   });
   const songInput = view.querySelector("#artistSongSearch");
   if (songInput) songInput.addEventListener("input", () => {
-    const q = songInput.value.trim().toLocaleLowerCase("ja");
+    const q = songInput.value.trim().toLocaleLowerCase("th");
     view.querySelectorAll(".all-song-item").forEach(li => li.hidden = q && !li.dataset.title.includes(q));
     const visible = [...view.querySelectorAll(".all-song-item")].filter(li => !li.hidden).length;
     view.querySelector("#artistSongCount").textContent = `${visible}曲`;
@@ -66,9 +67,9 @@ export async function renderArtistDetail(view, slug) {
 function allSongsHtml(artist) {
   const seen = new Set();
   const titles = [...(artist.songs || []), ...(artist.albums || []).flatMap(a => (a.tracks || []).map(t => t.title))]
-    .filter(title => { const key = title.toLocaleLowerCase("ja"); if (seen.has(key)) return false; seen.add(key); return true; });
+    .filter(title => { const key = title.toLocaleLowerCase("th"); if (seen.has(key)) return false; seen.add(key); return true; });
   if (!titles.length) return `<section class="all-songs"><h2>全楽曲</h2><p class="empty-hint">全曲データは収集中です。</p></section>`;
-  return `<section class="all-songs"><div class="all-songs-head"><h2>全楽曲 <span id="artistSongCount">${titles.length}曲</span></h2><input id="artistSongSearch" type="search" placeholder="このアーティストの曲名を検索…"></div><ol class="all-songs-grid">${titles.map(title => `<li class="all-song-item" data-title="${escapeHtml(title.toLocaleLowerCase("ja"))}"><a href="${spotifySearchUrl(`${artist.name} ${title}`)}">${escapeHtml(title)}</a></li>`).join("")}</ol></section>`;
+  return `<section class="all-songs"><div class="all-songs-head"><h2>全楽曲 <span id="artistSongCount">${titles.length}曲</span></h2><input id="artistSongSearch" type="search" placeholder="このアーティストの曲名を検索…"></div><ol class="all-songs-grid">${titles.map(title => `<li class="all-song-item" data-title="${escapeHtml(title.toLocaleLowerCase("th"))}"><a href="${spotifySearchUrl(`${artist.name} ${title}`)}">${escapeHtml(title)}</a></li>`).join("")}</ol></section>`;
 }
 
 function releaseType(album) {

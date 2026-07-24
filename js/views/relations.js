@@ -26,7 +26,7 @@ export async function renderRelations(view) {
 
   view.innerHTML = `
     <h1 class="page-title">メンバー相関図</h1>
-    <p class="page-lead">メンバー、プロデュース、共演から見るJ-POPのつながりです。ノードはドラッグでき、収録アーティストはタップで詳細へ移動します。</p>
+    <p class="page-lead">影響、メンバー、レーベル、共演から見るタイ音楽のつながりです。ノードはドラッグでき、収録アーティストはタップで詳細へ移動します。</p>
     <div class="relations-wrap">
       <svg id="relSvg"></svg>
       <div class="rel-legend">

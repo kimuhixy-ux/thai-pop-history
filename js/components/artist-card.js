@@ -10,6 +10,7 @@ export function artistCardHtml(artist) {
   return `
     <a class="artist-card" href="#/artist/${encodeURIComponent(artist.slug)}">
       <div class="name">${escapeHtml(artist.name)}</div>
+      ${artist.name_en && artist.name_en !== artist.name ? `<div class="meta">${escapeHtml(artist.name_en)}</div>` : ""}
       <div class="meta">${typeLabel} ・ ${period}</div>
     </a>
   `;

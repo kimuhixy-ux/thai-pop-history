@@ -19,7 +19,7 @@ export async function renderArtists(view, queryString) {
 
   view.innerHTML = `
     <h1 class="page-title">アーティスト一覧</h1>
-    <p class="page-lead">全${artists.length}組のJ-POPアーティストを検索・絞り込みできます。</p>
+    <p class="page-lead">全${artists.length}組のタイ・ポップスのアーティストを、タイ文字・英字で検索できます。</p>
 
     <div class="filter-bar">
       <input type="search" id="qInput" placeholder="アーティスト名で検索…" value="${escapeHtml(state.q)}">
@@ -117,9 +117,9 @@ export async function renderArtists(view, queryString) {
     let albumHits = [];
     if (state.q) {
       const q = state.q.toLowerCase();
-      nameMatches = list.filter((a) => a.name.toLowerCase().includes(q));
+      nameMatches = list.filter((a) => `${a.name} ${a.name_en || a.query || ""}`.toLowerCase().includes(q));
       for (const a of list) {
-        if (a.name.toLowerCase().includes(q)) continue; // リーダー本人のアルバムは「参加ミュージシャン」欄に出さない
+        if (`${a.name} ${a.name_en || a.query || ""}`.toLowerCase().includes(q)) continue;
         for (const al of a.albums || []) {
           if (al.personnel && al.personnel.toLowerCase().includes(q)) {
             albumHits.push({ artist: a, album: al });

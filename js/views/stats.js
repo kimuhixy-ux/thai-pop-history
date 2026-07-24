@@ -35,7 +35,7 @@ export async function renderStats(view) {
 
   view.innerHTML = `
     <h1 class="page-title">統計</h1>
-    <p class="page-lead">収録データ(全${artists.length}組)からJ-POPの広がりを眺めます。</p>
+    <p class="page-lead">収録データ（全${artists.length}組）からタイ・ポップスの広がりを眺めます。</p>
 
     <div class="stats-grid">
       <div class="card stat-card">

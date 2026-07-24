@@ -1,52 +1,46 @@
-# J-POP History
+# Thai Pop History
 
-昭和歌謡から現代までをたどる、ビルド不要の静的PWAです。v5.3ではAndroidのSpotifyリンクをアプリ指定IntentとWebフォールバックに対応。15,564作品をアルバム／EP／シングルに分類し、アルバムとEPは作品ごとに収録曲を表示します。全330組・83,907件のユニーク曲名を収録しています。
+ルークトゥン、モーラム、プレーン・プア・チーウィット、ストリング、タイ・ロック、インディー、ヒップホップ、T-POPを年代と作品からたどる、ビルド不要の静的PWAです。
+
+## 主な機能
+
+- 1930年代から現在までの日本語年表
+- タイ文字・英字の両方に対応したアーティスト検索
+- ジャンル、年代、個人／グループによる絞り込み
+- アルバム／EPとシングルを分けた作品一覧
+- アルバム／EPごとの収録曲とアートワーク
+- Android対応SpotifyリンクとApple Musicタイ版への検索リンク
+- ジャンル系統図、人物・シーン相関図、名盤ガイド、用語集、統計
+- オフライン閲覧対応
+- 同期コードによるデバイス間のお気に入り同期
+
+## 収録データ
+
+代表的なタイの音楽家106組を選び、Apple Musicタイ向け公開カタログから取得した2,085作品、8,472件のユニーク曲名を収録しています。配信カタログにない旧録音や独立制作作品まで保証する網羅的データベースではありません。解説、ジャンル分類、関係データは編集データです。
 
 ## ローカルで見る
 
-ターミナルで次の2行を実行します。
-
 ```bash
-cd /Users/user/j-pop-history
+cd /Users/user/thai-pop-history
 python3 -m http.server 8080
 ```
 
-Safariなどで `http://localhost:8080` を開いてください。終了するときはターミナルで `control + C` を押します。HTMLを直接ダブルクリックすると、ブラウザの制限でJSONを読めないため、必ずローカルサーバーを使います。
+ブラウザで `http://localhost:8080` を開きます。HTMLファイルを直接開くとブラウザの制限でJSONを読み込めないため、ローカルサーバーを使用してください。
 
-## データを再収集する
-
-まず10組で確認できます。
+## カタログを再構築する
 
 ```bash
-python3 fetch_data.py --limit 10
+python3 build_thai_data.py
 ```
 
-問題なければ `python3 fetch_data.py` でシード全件を取得します。MusicBrainzの利用制限に合わせて1リクエストごとに約1秒待つため、アルバム数によって数十分以上かかります。進捗は `data/progress.json` に保存され、中断後も同じコマンドで再開できます。再収集すると同梱の編集済み `artists.json` を置き換える点に注意してください。
+Apple Music Search APIのレート制限を受けた場合は、時間を空けて再実行してください。公開JSONを置き換えるため、実行前にGitの状態を確認してください。
 
-### 数百組・数千曲へ拡張する
+## データ構造
 
-編集済みデータを残したままMusicBrainzのアーティスト、アルバム、楽曲を追加します。
+- `data/artists.json`: アーティスト、作品、収録曲、アートワーク
+- `data/genres.json`: ジャンル分類と系統
+- `data/relations.json`: 人物・シーンの関係
+- `data/album_guide.json`: 名盤ガイド
+- `data/glossary.json`: 用語集
 
-```bash
-python3 expand_data.py --target 300
-```
-
-API制限を守るため、300組では約10〜20分が目安です。処理ごとに保存され、途中で止めても同じコマンドで再開できます。
-
-## GitHub Pagesへ公開する
-
-```bash
-cd /Users/user/j-pop-history
-git init
-git add .
-git commit -m "Create J-POP History PWA"
-git branch -M main
-git remote add origin https://github.com/あなたのユーザー名/j-pop-history.git
-git push -u origin main
-```
-
-GitHubのリポジトリで **Settings → Pages → Deploy from a branch** を選び、`main` / `root` を保存します。数分後に表示されるURLから開けます。
-
-## データについて
-
-代表的な330組を選び、Apple Music掲載作品、検索結果、編集済み代表曲から83,907件のユニーク曲名を収録しています。アルバム／EP 8,485作品には合計101,963件の収録曲情報があり、利用可能な作品にはApple Music提供のアートワークを表示します。再発盤、ライブ版、リミックスなど表題が異なる録音も含みます。配信されていない作品まで保証する網羅的データベースではありません。MusicBrainz由来データは [CC0](https://musicbrainz.org/doc/About/Data_License)、D3.jsはISCライセンスです。
+お気に入り同期はJ-POP Historyと同じCloudflare Workerを利用しますが、アプリ識別子と端末内保存キーは `thai-pop-history` 専用です。

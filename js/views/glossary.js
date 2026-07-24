@@ -14,7 +14,7 @@ export async function renderGlossary(view) {
 
   view.innerHTML = `
     <h1 class="page-title">用語集</h1>
-    <p class="page-lead">J-POPの歴史を読み解くためのシーン用語をまとめました。</p>
+    <p class="page-lead">タイのポピュラー音楽史を読み解くためのジャンル、楽器、地域の用語をまとめました。</p>
     <dl>
       ${terms.map((t) => `
         <div class="glossary-item">
